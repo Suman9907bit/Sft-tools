@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tools - Retro Software</title>
+<style>
+  *{box-sizing:border-box;font-family:Segoe UI, sans-serif;}
+  body{
+    margin:0;
+    background:#cfcfcf;
+    color:#000;
+    display:flex;
+    height:100vh;
+  }
+
+  /* Left Panel - Iframe area (70%) */
+  .left-panel{
+    width:70%;
+    background:#e9e9e9;
+    border-right:3px solid #bcbcbc;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  iframe{
+    width:95%;
+    height:90%;
+    border:2px inset #999;
+    background:white;
+  }
+
+  /* Right Panel - Options (30%) */
+  .right-panel{
+    width:30%;
+    background:#d0d0d0;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  button{
+    background:#f5f5f5;
+    border:2px outset #999;
+    padding:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  button:active{
+    border:2px inset #999;
+    background:#e0e0e0;
+  }
+
+  .info{
+    background:#eee;
+    border:2px inset #aaa;
+    padding:10px;
+    font-size:14px;
+  }
+
+  .title-bar{
+    background:#bfbfbf;
+    padding:5px 10px;
+    border-bottom:2px solid #aaa;
+    font-weight:bold;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Left side: Iframe -->
+  <div class="left-panel">
+    <iframe id="displayFrame" src="about:blank" title="Work Area"></iframe>
+  </div>
+
+  <!-- Right side: Buttons -->
+  <div class="right-panel">
+    <div>
+      <div class="title-bar">🧰 Tools Panel</div>
+      <div class="options">
+        <button onclick="openLink('https://www.google.com')">Google</button>
+        <button onclick="openLink('https://m.youtube.com/')">YouTube</button>
+        <button onclick="openLink('https://www.facebook.com')">Facebook</button>
+        <button onclick="openLink('https://www.wikipedia.org')">Wikipedia</button>
+      </div>
+    </div>
+    <div class="info">
+      <b>Info:</b>  
+      Retro Windows silver/gray layout.<br>
+      All tools open inside the main iframe window.
+    </div>
+  </div>
+
+<script>
+function openLink(url){
+  document.getElementById("displayFrame").src = url;
+}
+</script>
+
+</body>
+</html>
